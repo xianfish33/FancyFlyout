@@ -1,0 +1,54 @@
+﻿<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:uap18="http://schemas.microsoft.com/appx/manifest/uap/windows10/18"
+  IgnorableNamespaces="uap rescap mp uap18">
+
+	<Identity
+	  Name="FancyFlyout"
+	  Publisher="CN=xianfish"
+	  Version="1.0.0.0" />
+
+	<Properties>
+		<DisplayName>FancyFlyout</DisplayName>
+		<PublisherDisplayName>FancyFlyout</PublisherDisplayName>
+		<Logo>Assets\StoreLogo.png</Logo>
+	</Properties>
+
+	<Dependencies>
+		<TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+	</Dependencies>
+
+	<Resources>
+		<Resource Language="en-US"/>
+	</Resources>
+
+	<Applications>
+		<Application Id="App"
+					 Executable="$targetnametoken$.exe"
+					 EntryPoint="$targetentrypoint$" uap18:RuntimeBehavior="windowsApp">
+			<uap:VisualElements DisplayName="FancyFlyout"
+								Description="Fancy flyouts"
+								BackgroundColor="transparent"
+								Square44x44Logo="Assets\Square44x44Logo.png" Square150x150Logo="Assets\Square150x150Logo.png">
+				<uap:DefaultTile ShortName="fancy" Wide310x150Logo="Assets\WideTile.png">
+					<uap:ShowNameOnTiles>
+						<uap:ShowOn Tile="wide310x150Logo"/>
+					</uap:ShowNameOnTiles>
+				</uap:DefaultTile>
+				<uap:SplashScreen Image="Assets\SplashScreen.png"/>
+				<uap:LockScreen BadgeLogo="Assets\BadgeLogo.png" Notification="badge"/>
+			</uap:VisualElements>
+		</Application>
+	</Applications>
+
+	<Capabilities>
+		<rescap:Capability Name="runFullTrust" />
+		<!-- Windows.Devices.Radios 访问权限：没有它，打包应用调用
+		     Radio.GetRadiosAsync() 会得到 AccessDenied，系统指示器
+		     将收不到任何无线设备状态变化。 -->
+		<DeviceCapability Name="radios" />
+	</Capabilities>
+</Package>

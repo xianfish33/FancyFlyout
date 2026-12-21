@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="FancyFlyout.Views.Settings.PersonalizationSectionControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tk="using:CommunityToolkit.WinUI.Controls">
+    <!-- 面向单个指示器的胶囊外观区块（Kind: Keyboard 或 Media — 由宿主页面在
+         XAML 中设置）。所有卡片都立即穿透写入该指示器的样式组。 -->
+    <StackPanel Padding="0,0,0,28">
+        <tk:SettingsCard x:Name="ExtendToEdgeCard"
+                         Header="显示区域延伸到边缘"
+                         Description="窗口下边缘贴齐任务栏上边缘（窗口高度 = 胶囊高度 + 偏移），飞入动画从任务栏上边缘处开始（速度不变）"
+                         Margin="0,0,0,5">
+            <ToggleSwitch x:Name="ExtendToEdgeToggle" />
+        </tk:SettingsCard>
+
+        <tk:SettingsCard x:Name="DwellCard"
+                         Header="停留时长"
+                         Description="开头动画结束后到结尾动画开始前的展示时间（毫秒）；被新按键打断的展示不计时"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="DwellBox"
+                       Minimum="0"
+                       Maximum="10000"
+                       SmallChange="100"
+                       LargeChange="1000"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <!-- 仅曲目切换变体：再次触发时的"持续显示"。全局设置
+             （SettingsContext.SwitchContinuousDisplay），不属于样式组。 -->
+        <tk:SettingsCard x:Name="SwitchContinuousCard"
+                         Header="持续显示"
+                         Description="切换触发时若指示器仍未关闭，则不打断并重播飞入动画，直接以非线性动画应用指示器本体的宽度变化"
+                         Margin="0,0,0,5"
+                         Visibility="Collapsed">
+            <ToggleSwitch x:Name="SwitchContinuousToggle"
+                          Toggled="SwitchContinuousToggle_Toggled" />
+        </tk:SettingsCard>
+
+        <!-- 仅键盘变体：再次触发时的"持续显示"。全局设置
+             （SettingsContext.KeyboardContinuousDisplay），不属于样式组。
+             摆放规则与曲目切换变体相同：紧邻 Dwell 之下。 -->
+        <tk:SettingsCard x:Name="KeyboardContinuousCard"
+                         Header="持续显示"
+                         Description="按键触发时若指示器仍未关闭，则不重播飞入动画，直接更新内容并重新计时停留"
+                         Margin="0,0,0,5"
+                         Visibility="Collapsed">
+            <ToggleSwitch x:Name="KeyboardContinuousToggle"
+                          Toggled="KeyboardContinuousToggle_Toggled" />
+        </tk:SettingsCard>
+
+        <!-- 仅系统变体：再次触发时的"持续显示"。全局设置
+             （SettingsContext.SystemContinuousDisplay），不属于样式组。
+             摆放规则与键盘变体相同：紧邻其下。 -->
+        <tk:SettingsCard x:Name="SystemContinuousCard"
+                         Header="持续显示"
+                         Description="开关触发时若指示器仍未关闭，则不重播飞入动画，直接更新内容并重新计时停留"
+                         Margin="0,0,0,5"
+                         Visibility="Collapsed">
+            <ToggleSwitch x:Name="SystemContinuousToggle"
+                          Toggled="SystemContinuousToggle_Toggled" />
+        </tk:SettingsCard>
+
+        <!-- 淡入淡出主控复选框为三态：两个子项都开 → 选中，都关 →
+             未选中，混合 → 不确定（短划线）。点击同时切换两者。 -->
+        <tk:SettingsExpander x:Name="FadeExpander"
+                             Header="淡入淡出"
+                             Description="飞入/飞出动画中的渐变不透明度；关闭后仅保留位移动画"
+                             Margin="0,0,0,5">
+            <CheckBox x:Name="FadeMasterCheck"
+                      IsThreeState="False"
+                      MinWidth="0" />
+            <tk:SettingsExpander.Items>
+                <tk:SettingsCard x:Name="FadeInCard"
+                                 Header="飞入渐显"
+                                 Description="飞入动画渐变不透明度（0→1）">
+                    <CheckBox x:Name="FadeInCheck" MinWidth="0" />
+                </tk:SettingsCard>
+                <tk:SettingsCard x:Name="FadeOutCard"
+                                 Header="飞出渐隐"
+                                 Description="飞出动画渐变不透明度（1→0）">
+                    <CheckBox x:Name="FadeOutCheck" MinWidth="0" />
+                </tk:SettingsCard>
+            </tk:SettingsExpander.Items>
+        </tk:SettingsExpander>
+
+        <tk:SettingsCard x:Name="OffsetCard"
+                         Header="垂直位置偏移"
+                         Description="指示器相对任务栏上边缘的偏移（DIP）；开启下方“延伸到边缘”后计入窗口高度参与居中计算"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="OffsetBox"
+                       Minimum="0"
+                       Maximum="500"
+                       SmallChange="1"
+                       LargeChange="10"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <!-- 媒体变体：显示位置 expander（键盘胶囊始终
+             底部居中，因此对它隐藏）。主项是选择锚点的 ComboBox；
+             子项只显示所选锚点的水平参数（无边距子项 — FadeExpander 模式）。 -->
+        <tk:SettingsExpander x:Name="PositionExpander"
+                             Header="显示位置"
+                             Description="媒体指示器的水平停靠位置"
+                             Visibility="Collapsed"
+                             Margin="0,0,0,5">
+            <ComboBox x:Name="PositionBox"
+                      Width="140"
+                      SelectionChanged="PositionBox_SelectionChanged">
+                <ComboBoxItem x:Name="PositionBottomLeftItem" Content="左下角" />
+                <ComboBoxItem x:Name="PositionBottomCenterItem" Content="下居中" />
+                <ComboBoxItem x:Name="PositionBottomRightItem" Content="右下角" />
+            </ComboBox>
+            <tk:SettingsExpander.Items>
+                <tk:SettingsCard x:Name="PositionLeftMarginCard"
+                                 Header="左外边距"
+                                 Description="指示器左边缘与屏幕左边缘的距离（DIP）"
+                                 Visibility="Collapsed">
+                    <NumberBox x:Name="PositionLeftMarginBox"
+                               Minimum="0"
+                               Maximum="2000"
+                               SmallChange="1"
+                               LargeChange="10"
+                               SpinButtonPlacementMode="Compact"
+                               Width="160"
+                               ValueChanged="PositionLeftMarginBox_ValueChanged" />
+                </tk:SettingsCard>
+
+                <tk:SettingsCard x:Name="PositionCenterOffsetCard"
+                                 Header="横向偏移量（中轴）"
+                                 Description="相对完全居中的横向偏移（DIP）：正为中轴偏右，负为中轴偏左"
+                                 Visibility="Collapsed">
+                    <NumberBox x:Name="PositionCenterOffsetBox"
+                               Minimum="-2000"
+                               Maximum="2000"
+                               SmallChange="1"
+                               LargeChange="10"
+                               SpinButtonPlacementMode="Compact"
+                               Width="160"
+                               ValueChanged="PositionCenterOffsetBox_ValueChanged" />
+                </tk:SettingsCard>
+
+                <tk:SettingsCard x:Name="PositionRightMarginCard"
+                                 Header="右外边距"
+                                 Description="指示器右边缘与屏幕右边缘的距离（DIP）"
+                                 Visibility="Collapsed">
+                    <NumberBox x:Name="PositionRightMarginBox"
+                               Minimum="0"
+                               Maximum="2000"
+                               SmallChange="1"
+                               LargeChange="10"
+                               SpinButtonPlacementMode="Compact"
+                               Width="160"
+                               ValueChanged="PositionRightMarginBox_ValueChanged" />
+                </tk:SettingsCard>
+            </tk:SettingsExpander.Items>
+        </tk:SettingsExpander>
+
+        <!-- 避让媒体播放弹窗 (仅曲目切换)：正在播放媒体 flyout 可见时，
+             切换 flyout 躲让到其旁边（右下显示时向左躲让，左下显示时向右躲让）
+             或上方（每个位置都可用；回退项）。主项 = 启用开关；唯一的子项是
+             所有方向共用的统一躲让距离（无边距子项 —
+             FadeExpander 模式）。躲让值绝不触及常规边距。 -->
+        <tk:SettingsExpander x:Name="AvoidExpander"
+                             Header="避让媒体播放弹窗"
+                             Description="媒体播放指示器显示时，本指示器避让到其旁边或上方"
+                             Visibility="Collapsed"
+                             Margin="0,0,0,5">
+            <ToggleSwitch x:Name="AvoidToggle"
+                          Toggled="AvoidToggle_Toggled" />
+            <tk:SettingsExpander.Items>
+                <!-- 所有躲让方向（左 / 右 / 上方）共用的统一距离；
+                     方向本身按显示位置自动选择。 -->
+                <tk:SettingsCard x:Name="AvoidDistanceCard"
+                                 Header="避让距离"
+                                 Description="避让时与媒体播放指示器边缘保持的距离（DIP）">
+                    <NumberBox x:Name="AvoidDistanceBox"
+                               Minimum="0"
+                               Maximum="2000"
+                               SmallChange="1"
+                               LargeChange="10"
+                               SpinButtonPlacementMode="Compact"
+                               Width="160"
+                               ValueChanged="AvoidDistanceBox_ValueChanged" />
+                </tk:SettingsCard>
+
+                <!-- 躲让方向，按显示位置过滤（原始规格）：
+                     左下支持 右/上，右下支持 左/上，居中
+                     只支持 上。条目在代码后置中重建
+                     （UpdateAvoidDirectionOptions），因为支持的集合随位置变化；
+                     运行时无空间的强制方向仍回退到向上躲让。向上躲让仅垂直移动元素 —
+                     其在承载容器内的左右姿态（按显示位置左右边缘对齐，绝不居中）
+                     保持不变。 -->
+                <tk:SettingsCard x:Name="AvoidDirectionCard"
+                                 Header="避让方向"
+                                 Description="随显示位置提供可选的避让方向">
+                    <ComboBox x:Name="AvoidDirectionCombo"
+                              MinWidth="140"
+                              SelectionChanged="AvoidDirectionCombo_SelectionChanged" />
+                </tk:SettingsCard>
+
+                <!-- 上避让打断入场动画时的视觉选项：开启 = 重启完整入场并从底边
+                     飞向新的（已躲让）姿态（同"延伸到边缘"的一般性行为，区域向下
+                     扫过）；关闭 = 仅在裁切区域内姿态归位（底部正确裁切）。
+                     仅在上避让触发且入场动画仍在播放时生效。 -->
+                <tk:SettingsCard x:Name="DodgeExtendCard"
+                                 Header="避让时延伸到底部"
+                                 Description="上避让打断入场动画时的动画方式">
+                    <ToggleSwitch x:Name="DodgeExtendToggle"
+                                  Toggled="DodgeExtendToggle_Toggled" />
+                </tk:SettingsCard>
+            </tk:SettingsExpander.Items>
+        </tk:SettingsExpander>
+
+        <tk:SettingsCard x:Name="CornerRadiusCard"
+                         Header="圆角半径"
+                         Description="胶囊四角的圆角（DIP）"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="CornerRadiusBox"
+                       Minimum="0"
+                       Maximum="24"
+                       SmallChange="1"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <tk:SettingsCard x:Name="ThicknessCard"
+                         Header="描边粗细"
+                         Description="胶囊边框厚度（DIP）。足够粗的描边才能遮住亚克力材质未抗锯齿的弧形边缘。"
+                         Margin="0,0,0,5">
+            <Slider x:Name="ThicknessSlider"
+                    Minimum="0"
+                    Maximum="12"
+                    StepFrequency="1"
+                    Width="200" />
+        </tk:SettingsCard>
+
+        <tk:SettingsCard x:Name="MinWidthCard"
+                         Header="最小宽度"
+                         Description="胶囊内容自然宽度之下限（DIP）"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="MinWidthBox"
+                       Minimum="0"
+                       Maximum="600"
+                       SmallChange="2"
+                       LargeChange="10"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <!-- 宽度上限卡片只存在于媒体播放指示器（其窗口
+             按上限定尺寸）；键盘指示器只保留 MinWidth，曲目切换
+             指示器把 MinWidthCard 复用为它的 MaxWidth（第 9 轮）。 -->
+        <tk:SettingsCard x:Name="MaxWidthCard"
+                         Header="最大宽度"
+                         Description="指示器宽度的上限（DIP）：完整显示歌名所需的宽度与该值取最小，超出的部分以省略号截断"
+                         Margin="0,0,0,5"
+                         Visibility="Collapsed">
+            <NumberBox x:Name="MaxWidthBox"
+                       Minimum="0"
+                       Maximum="1200"
+                       SmallChange="2"
+                       LargeChange="10"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <tk:SettingsCard x:Name="MinHeightCard"
+                         Header="最小高度"
+                         Description="胶囊高度下限（DIP）；不会低于自然行高 42"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="MinHeightBox"
+                       Minimum="0"
+                       Maximum="200"
+                       SmallChange="1"
+                       LargeChange="10"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160" />
+        </tk:SettingsCard>
+
+        <!-- 颜色编辑在 Flyout 中打开 — 按用户要求，WinUI Flyout 承载在
+             其自己的顶层弹出窗口中（应用 XAML 树之外）。
+             更改实时穿透写入；Closed 重新断言防抖持久化。 -->
+        <tk:SettingsCard x:Name="BorderColorCard"
+                         Header="边框颜色"
+                         Description="胶囊描边颜色"
+                         Margin="0,0,0,5">
+            <SplitButton>
+                <SplitButton.Content>
+                    <Border Width="32"
+                            Height="32"
+                            CornerRadius="4"
+                            x:Name="BorderSwatch" />
+                </SplitButton.Content>
+                <SplitButton.Flyout>
+                    <Flyout Opening="BorderFlyout_Opening"
+                            Closed="BorderFlyout_Closed">
+                        <ColorPicker x:Name="BorderColorPicker"
+                                     IsAlphaEnabled="True"
+                                     IsHexInputVisible="True"
+                                     ColorChanged="BorderColorPicker_ColorChanged" />
+                    </Flyout>
+                </SplitButton.Flyout>
+            </SplitButton>
+        </tk:SettingsCard>
+
+        <!-- 键盘变体：普通亚克力强调色取色器（胶囊没有封面，
+             因此下方的背景设置框对它保持隐藏）。 -->
+        <tk:SettingsCard x:Name="AccentCard"
+                         Header="强调色（背景）"
+                         Description="亚克力背景的强调色调；系统不支持亚克力时作为回退纯色背景。">
+            <SplitButton>
+                <SplitButton.Content>
+                    <Border Width="32"
+                            Height="32"
+                            CornerRadius="4"
+                            x:Name="AccentSwatch" />
+                </SplitButton.Content>
+                <SplitButton.Flyout>
+                    <Flyout Opening="AccentFlyout_Opening"
+                            Closed="AccentFlyout_Closed">
+                        <ColorPicker x:Name="AccentColorPicker"
+                                     IsAlphaEnabled="True"
+                                     IsHexInputVisible="True"
+                                     ColorChanged="AccentColorPicker_ColorChanged" />
+                    </Flyout>
+                </SplitButton.Flyout>
+            </SplitButton>
+        </tk:SettingsCard>
+
+        <!-- 媒体变体：背景设置框取代普通强调色取色器。
+             主项是选择背景模式的 ComboBox；子项只显示
+             所选模式的配置（子项之间无垂直边距 —
+             上方的 FadeExpander 是参考示例）。 -->
+        <tk:SettingsExpander x:Name="BackgroundExpander"
+                             Header="背景设置"
+                             Description="胶囊的背景材质"
+                             Visibility="Collapsed"
+                             Margin="0,0,0,5">
+            <ComboBox x:Name="BackgroundModeBox"
+                      Width="190"
+                      SelectionChanged="BackgroundModeBox_SelectionChanged">
+                <ComboBoxItem x:Name="BackgroundModeAcrylicItem" Content="亚克力" />
+                <ComboBoxItem x:Name="BackgroundModeArtworkItem" Content="模糊歌曲封面" />
+                <ComboBoxItem x:Name="BackgroundModeArtAccentItem" Content="亚克力（歌曲封面强调色）" />
+            </ComboBox>
+            <tk:SettingsExpander.Items>
+                <!-- 模式 亚克力：强调色取色器（与键盘变体用于其强调色的
+                     相同穿透式编辑器）。 -->
+                <tk:SettingsCard x:Name="AcrylicAccentCard"
+                                 Header="亚克力强调色"
+                                 Description="亚克力背景的强调色调；系统不支持亚克力时作为回退纯色背景。"
+                                 Visibility="Collapsed">
+                    <SplitButton>
+                        <SplitButton.Content>
+                            <Border Width="32"
+                                    Height="32"
+                                    CornerRadius="4"
+                                    x:Name="MediaAccentSwatch" />
+                        </SplitButton.Content>
+                        <SplitButton.Flyout>
+                            <Flyout Opening="MediaAccentFlyout_Opening"
+                                    Closed="MediaAccentFlyout_Closed">
+                                <ColorPicker x:Name="MediaAccentColorPicker"
+                                             IsAlphaEnabled="True"
+                                             IsHexInputVisible="True"
+                                             ColorChanged="MediaAccentColorPicker_ColorChanged" />
+                            </Flyout>
+                        </SplitButton.Flyout>
+                    </SplitButton>
+                </tk:SettingsCard>
+
+                <!-- 模式 模糊歌曲封面: 模糊量（%）+ 填充模式 + 色调叠加颜色。 -->
+                <tk:SettingsCard x:Name="ArtBlurCard"
+                                 Header="模糊程度"
+                                 Description="模糊封面背景的模糊程度（%）"
+                                 Visibility="Collapsed">
+                    <Slider x:Name="ArtBlurSlider"
+                            Minimum="0"
+                            Maximum="100"
+                            StepFrequency="1"
+                            Width="200"
+                            ValueChanged="ArtBlurSlider_ValueChanged" />
+                </tk:SettingsCard>
+
+                <tk:SettingsCard x:Name="ArtFillCard"
+                                 Header="图片填充方式"
+                                 Description="模糊封面铺满胶囊的方式"
+                                 Visibility="Collapsed">
+                    <ComboBox x:Name="ArtFillBox"
+                              Width="160"
+                              SelectionChanged="ArtFillBox_SelectionChanged">
+                        <ComboBoxItem x:Name="ArtFillStretchItem" Content="拉伸" />
+                        <ComboBoxItem x:Name="ArtFillUniformFillItem" Content="等比填充" />
+                    </ComboBox>
+                </tk:SettingsCard>
+
+                <tk:SettingsCard x:Name="ArtTintCard"
+                                 Header="叠加色调"
+                                 Description="模糊封面上的颜色叠加层；不透明度为 0 时不叠加"
+                                 Visibility="Collapsed">
+                    <SplitButton>
+                        <SplitButton.Content>
+                            <Border Width="32"
+                                    Height="32"
+                                    CornerRadius="4"
+                                    x:Name="ArtTintSwatch" />
+                        </SplitButton.Content>
+                        <SplitButton.Flyout>
+                            <Flyout Opening="ArtTintFlyout_Opening"
+                                    Closed="ArtTintFlyout_Closed">
+                                <ColorPicker x:Name="ArtTintColorPicker"
+                                             IsAlphaEnabled="True"
+                                             IsHexInputVisible="True"
+                                             ColorChanged="ArtTintColorPicker_ColorChanged" />
+                            </Flyout>
+                        </SplitButton.Flyout>
+                    </SplitButton>
+                </tk:SettingsCard>
+
+                <!-- 模式 亚克力（歌曲封面强调色）: 封面平均色调色的不透明度。 -->
+                <tk:SettingsCard x:Name="ArtAccentOpacityCard"
+                                 Header="强调色不透明度"
+                                 Description="封面平均色作为亚克力强调色的不透明度（%）"
+                                 Visibility="Collapsed">
+                    <Slider x:Name="ArtAccentOpacitySlider"
+                            Minimum="0"
+                            Maximum="100"
+                            StepFrequency="1"
+                            Width="200"
+                            ValueChanged="ArtAccentOpacitySlider_ValueChanged" />
+                </tk:SettingsCard>
+            </tk:SettingsExpander.Items>
+        </tk:SettingsExpander>
+
+        <!-- 媒体 + 曲目切换变体：封面缩略图的圆角半径。 -->
+        <tk:SettingsCard x:Name="ArtCornerRadiusCard"
+                         Header="歌曲封面圆角"
+                         Description="封面四角的圆角（DIP）"
+                         Visibility="Collapsed"
+                         Margin="0,0,0,5">
+            <NumberBox x:Name="ArtCornerRadiusBox"
+                       Minimum="0"
+                       Maximum="64"
+                       SmallChange="1"
+                       SpinButtonPlacementMode="Compact"
+                       Width="160"
+                       ValueChanged="ArtCornerRadiusBox_ValueChanged" />
+        </tk:SettingsCard>
+    </StackPanel>
+</UserControl>

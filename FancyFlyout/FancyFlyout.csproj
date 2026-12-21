@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>FancyFlyout</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <PublishProfile>Properties\PublishProfiles\win-$(Platform).pubxml</PublishProfile>
+    <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <StartupObject>FancyFlyout.Program</StartupObject>
+    <!-- Exe 图标：任务栏/开始菜单/资源管理器（以及固定快捷方式）使用此内嵌图标。 -->
+    <ApplicationIcon>Assets\TrayIcon.ico</ApplicationIcon>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <Nullable>Enable</Nullable>
+    <!-- 处理器架构不匹配时 MSB3271 错误的变通方案 -->
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <PackageCertificateThumbprint>6ED500A18AAA19181E03FF6062C7B8FB4B1512FA</PackageCertificateThumbprint>
+    <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Views\**\*.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3719.77" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2526" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.260610101">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- 固定 2.9.0：2.9.x 的 ShowFlyout 添加了一个损坏的 ExclusionRect（负宽度），
+         会把托盘菜单推到任务栏边缘之上；2.9.0 使菜单底部保持在任务栏顶部 -->
+    <PackageReference Include="WinUIEx" Version="2.9.0" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 关于页动画图标按配置二选一部署（输出名固定 about.html，WebView2 虚拟
+         主机加载路径不变）：Debug = 新版图标（Assets\About\about.debug.html，
+         由外部设计文件转入，页面背景已改为透明以匹配 WebView 的透明底），
+         其余配置 = 原版图标（Assets\About\about.html）。 -->
+    <Content Remove="Assets\About\about.html;Assets\About\about.debug.html" />
+    <Content Include="Assets\About\about.debug.html" CopyToOutputDirectory="PreserveNewest" Link="Assets\About\about.html" Condition="'$(Configuration)' == 'Debug'" />
+    <Content Include="Assets\About\about.html" CopyToOutputDirectory="PreserveNewest" Condition="'$(Configuration)' != 'Debug'" />
+    <Content Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" Exclude="Assets\About\about.html;Assets\About\about.debug.html" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <!-- 版本的唯一事实来源：把 Package.appxmanifest 的
+       Identity/@Version 盖进程序集的信息性版本，使
+       关于页在打包与非打包运行中显示相同版本。 -->
+  <Target Name="StampVersionFromManifest" BeforeTargets="GetAssemblyAttributes">
+    <XmlPeek XmlInputPath="Package.appxmanifest" Query="//*[local-name()='Identity']/@Version">
+      <Output TaskParameter="Result" PropertyName="ManifestVersion" />
+    </XmlPeek>
+    <PropertyGroup>
+      <InformationalVersion>$(ManifestVersion)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
+</Project>

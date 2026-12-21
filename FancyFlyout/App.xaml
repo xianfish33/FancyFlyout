@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="FancyFlyout.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FancyFlyout">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!-- 其他合并字典放这里 -->
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 托盘上下文菜单在代码中每次显示时全新构建（App.xaml.cs
+                 的 BuildTrayMenu）：复用的 MenuFlyout 在 1x1 宿主窗口隐藏再显示后
+                 仍保留其先前的 XamlRoot 关联，因此资源单例 flyout 在第二次打开时
+                 会坏。 -->
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

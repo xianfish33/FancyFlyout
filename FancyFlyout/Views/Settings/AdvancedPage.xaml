@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="FancyFlyout.Views.Settings.AdvancedPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:tk="using:CommunityToolkit.WinUI.Controls">
+    <ScrollViewer Padding="56,20,56,5">
+        <StackPanel Padding="0,0,0,28">
+            <!-- -1 = 自动（跟随边框厚度 + 抗锯齿余量）；flyout 被区域
+                 部分裁切显示时由用户调大该值。 -->
+            <tk:SettingsCard x:Name="RegionExpandCard"
+                             Header="自定义裁切区域外扩量"
+                             Description="该选项用于控制裁切区域冗余，若flyout存在显示不全的问题则增加该值。"
+                             Margin="0,0,0,5">
+                <NumberBox x:Name="RegionExpandBox"
+                           Minimum="-1"
+                           Maximum="200"
+                           SmallChange="1"
+                           LargeChange="10"
+                           SpinButtonPlacementMode="Compact"
+                           Width="160" />
+            </tk:SettingsCard>
+
+            <tk:SettingsCard x:Name="RegionSquareCard"
+                             Header="关闭裁切区域圆角"
+                             Description="把裁切区域的圆角直接替换为直角，则交互和绘制占用的区域为正方形，此选项一般保持关闭。">
+                <ToggleSwitch x:Name="RegionSquareToggle" />
+            </tk:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

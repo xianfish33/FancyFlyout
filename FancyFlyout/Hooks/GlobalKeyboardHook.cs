@@ -1,0 +1,137 @@
+using FancyFlyout.Helper;
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+
+namespace FancyFlyout.Hooks
+{
+    public enum KeyboardState
+    {
+        KeyDown = 0x0100,
+        KeyUp = 0x0101,
+        SysKeyDown = 0x0104,
+        SysKeyUp = 0x0105
+    }
+
+    public sealed class GlobalKeyboardHookEventArgs : EventArgs
+    {
+        internal KeyboardHelper.LowLevelKeyboardInputEvent KeyboardData { get; private set; }
+
+        public KeyboardState State { get; private set; }
+
+        /// <summary>
+        /// 设为 true 可截获该按键事件（阻止其传播到其他应用）
+        /// 锁定键 flyout 从不吞键
+        /// </summary>
+        public bool Handled { get; set; }
+
+        internal GlobalKeyboardHookEventArgs(KeyboardHelper.LowLevelKeyboardInputEvent keyboardData, KeyboardState state)
+        {
+            KeyboardData = keyboardData;
+            State = state;
+        }
+    }
+
+    /// <summary>
+    /// WH_KEYBOARD_LL 全局钩子的封装（移植自参考项目的 GlobalKeyboardHook）：
+    /// 安装在调用线程的消息循环上，因此处理程序在 UI 线程泵消息时运行于 UI 线程。
+    /// </summary>
+    public partial class GlobalKeyboardHook : IDisposable
+    {
+        private IntPtr _user32LibraryHandle;
+        private IntPtr _windowsKeyboardHookHandle;
+        private NativeHelper.HookProc _keyboardHookProc;
+
+        internal event EventHandler<GlobalKeyboardHookEventArgs>? KeyboardHandler;
+
+        public GlobalKeyboardHook()
+        {
+            _user32LibraryHandle = IntPtr.Zero;
+            _windowsKeyboardHookHandle = IntPtr.Zero;
+            _keyboardHookProc = LowLevelKeyboardProc; // 必须保持 _hookProc 存活，因为 GC 并不知道 SetWindowsHookEx 的行为。
+
+            _user32LibraryHandle = NativeHelper.LoadLibrary("User32");
+            if (_user32LibraryHandle == IntPtr.Zero)
+            {
+                int errorCode = Marshal.GetLastWin32Error();
+                throw new Win32Exception(errorCode, $"Failed to load library 'User32.dll'. Error {errorCode}: {new Win32Exception(Marshal.GetLastWin32Error()).Message}.");
+            }
+        }
+
+        public void AddKeyboardHook()
+        {
+            if (_windowsKeyboardHookHandle != IntPtr.Zero) return;
+            _windowsKeyboardHookHandle = NativeHelper.SetWindowsHookEx(NativeHelper.WH_KEYBOARD_LL, _keyboardHookProc, _user32LibraryHandle, 0);
+            if (_windowsKeyboardHookHandle == IntPtr.Zero)
+            {
+                int errorCode = Marshal.GetLastWin32Error();
+                throw new Win32Exception(errorCode, $"Failed to adjust keyboard hooks for '{Process.GetCurrentProcess().ProcessName}'. Error {errorCode}: {new Win32Exception(Marshal.GetLastWin32Error()).Message}.");
+            }
+        }
+
+        public void RemoveKeyboardHook()
+        {
+            if (_windowsKeyboardHookHandle != IntPtr.Zero)
+            {
+                if (!NativeHelper.UnhookWindowsHookEx(_windowsKeyboardHookHandle))
+                {
+                    int errorCode = Marshal.GetLastWin32Error();
+                    throw new Win32Exception(errorCode, $"Failed to remove keyboard hooks for '{Process.GetCurrentProcess().ProcessName}'. Error {errorCode}: {new Win32Exception(Marshal.GetLastWin32Error()).Message}.");
+                }
+
+                _windowsKeyboardHookHandle = IntPtr.Zero;
+            }
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                // 因为只能在同一线程（而非垃圾回收线程）中解除钩子
+                RemoveKeyboardHook();
+                _keyboardHookProc = null!;
+            }
+
+            if (_user32LibraryHandle != IntPtr.Zero)
+            {
+                // 将库的引用计数减 1。
+                if (!NativeHelper.FreeLibrary(_user32LibraryHandle))
+                {
+                    int errorCode = Marshal.GetLastWin32Error();
+                    throw new Win32Exception(errorCode, $"Failed to unload library 'User32.dll'. Error {errorCode}: {new Win32Exception(Marshal.GetLastWin32Error()).Message}.");
+                }
+
+                _user32LibraryHandle = IntPtr.Zero;
+            }
+        }
+
+        ~GlobalKeyboardHook()
+        {
+            Dispose(false);
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        private IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam)
+        {
+            bool isHandled = false;
+
+            var wparamTyped = wParam.ToInt32();
+            if (Enum.IsDefined(typeof(KeyboardState), wparamTyped))
+            {
+                KeyboardHelper.LowLevelKeyboardInputEvent p = Marshal.PtrToStructure<KeyboardHelper.LowLevelKeyboardInputEvent>(lParam);
+                var eventArguments = new GlobalKeyboardHookEventArgs(p, (KeyboardState)wparamTyped);
+
+                KeyboardHandler?.Invoke(this, eventArguments);
+                isHandled = eventArguments.Handled;
+            }
+
+            return isHandled ? (IntPtr)1 : NativeHelper.CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
+        }
+    }
+}

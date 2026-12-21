@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="FancyFlyout.Views.Settings.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- WebView2 控件模板在透明 HTML 页面下方绘制一个带 ThemeResource SolidBackgroundFillColorBaseBrush（深色主题中 = #202020）的占位 Border
+         当 HTML 为 background:transparent 时，HTML 显示的就是那个画刷而不是窗口背景
+         在 PAGE 范围内同时覆盖画刷和颜色，把模板的 ThemeResource 查找重新定向到本页面内部（对话框/其他页面保留系统值） -->
+    <Page.Resources>
+        <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrushDark" Color="Transparent" />
+        <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrushLight" Color="Transparent" />
+        <Color x:Key="SolidBackgroundFillColorBase">#00FFFFFF</Color>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 头部：左侧应用图标（WebView2 正方形，高度 = 右侧两行文本同高，大圆角矩形裁剪，透明背景）；
+             右侧应用名称 + 版本（+ Debug 药丸） -->
+        <Grid Padding="56,20,56,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid x:Name="IconTile"
+                  Grid.Column="0"
+                  VerticalAlignment="Center"
+                  Margin="0,0,16,0">
+                <WebView2 x:Name="AboutWebView"
+                          DefaultBackgroundColor="Transparent" />
+            </Grid>
+
+            <StackPanel x:Name="TextColumn"
+                        Grid.Column="1"
+                        Spacing="4"
+                        VerticalAlignment="Center">
+                <TextBlock Text="FancyFlyout"
+                           Style="{StaticResource TitleTextBlockStyle}" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <TextBlock x:Name="VersionTextBlock"
+                               Style="{StaticResource BodyTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <!-- Debug 构建标识药丸：仅 Debug 构建可见（代码后置 #if DEBUG）。
+                         中性紫底、白字、圆角，贴在版本号后面。 -->
+                    <Border x:Name="DebugPill"
+                            Visibility="Collapsed"
+                            Background="#8B5CF6"
+                            CornerRadius="8"
+                            Padding="8,2,8,3"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="debug"
+                                   Foreground="White"
+                                   FontSize="12"
+                                   FontWeight="SemiBold" />
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

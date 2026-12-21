@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="FancyFlyout.Views.Settings.KeyboardIndicatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:tk="using:CommunityToolkit.WinUI.Controls"
+      xmlns:local="using:FancyFlyout.Views.Settings">
+    <ScrollViewer Padding="56,20,56,5">
+        <StackPanel Padding="0,0,0,28">
+            <TextBlock x:Name="KeyboardSectionTitle"
+                       Text="键盘操作指示器"
+                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                       Opacity="0.75"
+                       Margin="0,0,0,8" />
+            <tk:SettingsCard x:Name="CapsLockCard"
+                             Header="Caps Lock（大写锁定）"
+                             Description="切换大写锁定时显示胶囊指示器"
+                             Margin="0,0,0,5">
+                <ToggleSwitch x:Name="CapsLockToggle" />
+            </tk:SettingsCard>
+            <tk:SettingsCard x:Name="NumLockCard"
+                             Header="Num Lock（数字锁定）"
+                             Description="切换数字锁定时显示胶囊指示器"
+                             Margin="0,0,0,5">
+                <ToggleSwitch x:Name="NumLockToggle" />
+            </tk:SettingsCard>
+            <tk:SettingsCard x:Name="ScrollLockCard"
+                             Header="Scroll Lock（滚动锁定）"
+                             Description="切换滚动锁定时显示胶囊指示器"
+                             Margin="0,0,0,5">
+                <ToggleSwitch x:Name="ScrollLockToggle" />
+            </tk:SettingsCard>
+            <tk:SettingsCard x:Name="InsertCard"
+                             Header="Insert（插入键）"
+                             Description="按下插入键时显示胶囊指示器"
+                             Margin="0,0,0,20">
+                <ToggleSwitch x:Name="InsertToggle" />
+            </tk:SettingsCard>
+
+            <TextBlock x:Name="PersonalizationSectionTitle"
+                       Text="个性化"
+                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                       Opacity="0.75"
+                       Margin="0,0,0,8" />
+            <local:PersonalizationSectionControl />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

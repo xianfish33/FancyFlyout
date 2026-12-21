@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fancyFlyout</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fv-gA%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2242%22%20y1%3D%22100.38%22%20x2%3D%2242%22%20y2%3D%22196%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2360CDFF%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%230078D4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23005A9E%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22fv-gN%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2236%22%20y1%3D%2234%22%20x2%3D%2236%22%20y2%3D%22106%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23B4A0FF%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%238860E6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235E35B1%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22fv-gK%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2298%22%20y1%3D%2242.5%22%20x2%3D%2298%22%20y2%3D%22110%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD75E%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23FFB900%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23DB8A00%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22fv-gP%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22100%22%20y1%3D%22204%22%20x2%3D%22100%22%20y2%3D%22216%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236A7382%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23535B69%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233C4350%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20data-anim%3D%22cardN%22%20data-pivot%3D%22100%2C106%22%20data-tilt%3D%22-14%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-14%20100%20106)%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2236%22%20y%3D%2234%22%20width%3D%22128%22%20height%3D%2272%22%20rx%3D%2228%22%20fill%3D%22%238860E6%22%2F%3E%3Crect%20x%3D%2236.63%22%20y%3D%2234.63%22%20width%3D%22126.75%22%20height%3D%2270.75%22%20rx%3D%2227.38%22%20fill%3D%22none%22%20stroke%3D%22url(%23fv-gN)%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221.25%22%2F%3E%3Cg%20transform%3D%22translate(100%2070)%20scale(1.1)%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20-12%20-2%20L%20-17%2014%20M%20-12%20-2%20L%20-7%2014%20M%20-15%208%20H%20-9%22%20stroke-width%3D%223.5%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%206%20-14%20L%20-3%2014%20M%206%20-14%20L%2015%2014%20M%200.5%205%20H%2011.5%22%20stroke-width%3D%224.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20data-anim%3D%22cardK%22%20data-pivot%3D%22158%2C110%22%20data-tilt%3D%2212%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(12%20158%20110)%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%2242.5%22%20width%3D%22120%22%20height%3D%2267.5%22%20rx%3D%2226%22%20fill%3D%22%23FFB900%22%2F%3E%3Crect%20x%3D%2298.63%22%20y%3D%2243.13%22%20width%3D%22118.75%22%20height%3D%2266.25%22%20rx%3D%2225.38%22%20fill%3D%22none%22%20stroke%3D%22url(%23fv-gK)%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221.25%22%2F%3E%3Cg%20transform%3D%22translate(158%2076.25)%20scale(1.11)%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Crect%20x%3D%22-16%22%20y%3D%22-15%22%20width%3D%2232%22%20height%3D%2226%22%20rx%3D%229.1%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20-12%207%20L%20-4%20-2%20L%202%204%20L%208%20-4%20L%2013%207%22%20stroke-width%3D%223.5%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22-6%22%20cy%3D%22-7%22%20r%3D%223.2%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20data-anim%3D%22cardA%22%20data-pivot%3D%22127%2C196%22%20data-tilt%3D%220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(0%20127%20196)%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%22100.38%22%20width%3D%22170%22%20height%3D%2295.63%22%20rx%3D%2232%22%20fill%3D%22%230078D4%22%2F%3E%3Crect%20x%3D%2242.63%22%20y%3D%22101%22%20width%3D%22168.75%22%20height%3D%2294.38%22%20rx%3D%2231.38%22%20fill%3D%22none%22%20stroke%3D%22url(%23fv-gA)%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221.25%22%2F%3E%3Cg%20transform%3D%22translate(127%20148.19)%20scale(1.15)%22%3E%3Cpath%20d%3D%22M%20-8%20-6%20v%20-6%20a%208%208%200%200%201%2016%200%20v%206%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-opacity%3D%220.95%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22-14%22%20y%3D%22-6%22%20width%3D%2228%22%20height%3D%2221%22%20rx%3D%2211.2%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.95%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%220%22%20cy%3D%224.5%22%20r%3D%222.8%22%20fill%3D%22%230078D4%22%2F%3E%3Crect%20x%3D%22-21%22%20y%3D%2226.63%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.9%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20data-anim%3D%22pill%22%20data-pivot%3D%22128%2C210%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22100%22%20y%3D%22204%22%20width%3D%2256%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23535B69%22%2F%3E%3Crect%20x%3D%22100.6%22%20y%3D%22204.6%22%20width%3D%2254.8%22%20height%3D%2210.8%22%20rx%3D%225.4%22%20fill%3D%22none%22%20stroke%3D%22url(%23fv-gP)%22%20stroke-opacity%3D%221%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;background:transparent;overflow:hidden}
+#icon{width:100%;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#icon:focus-visible{outline:2px solid #60CDFF;outline-offset:10px;border-radius:12px}
+#icon svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<div id="icon" role="button" tabindex="0" aria-label="fancyFlyout"><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="ff-gA" gradientUnits="userSpaceOnUse" x1="42" y1="100.38" x2="42" y2="196">
+    <stop offset="0" stop-color="#60CDFF"/><stop offset="0.55" stop-color="#0078D4"/><stop offset="1" stop-color="#005A9E"/></linearGradient><linearGradient id="ff-gN" gradientUnits="userSpaceOnUse" x1="36" y1="34" x2="36" y2="106">
+    <stop offset="0" stop-color="#B4A0FF"/><stop offset="0.55" stop-color="#8860E6"/><stop offset="1" stop-color="#5E35B1"/></linearGradient><linearGradient id="ff-gK" gradientUnits="userSpaceOnUse" x1="98" y1="42.5" x2="98" y2="110">
+    <stop offset="0" stop-color="#FFD75E"/><stop offset="0.55" stop-color="#FFB900"/><stop offset="1" stop-color="#DB8A00"/></linearGradient>
+    <linearGradient id="ff-gP" gradientUnits="userSpaceOnUse" x1="100" y1="204" x2="100" y2="216">
+    <stop offset="0" stop-color="#6A7382"/><stop offset="0.55" stop-color="#535B69"/><stop offset="1" stop-color="#3C4350"/></linearGradient></defs><g data-anim="cardN" data-pivot="100,106" data-tilt="-14">
+      <g transform="rotate(-14 100 106)">
+      <rect x="36" y="34" width="128" height="72" rx="28" fill="#8860E6"/><rect x="36.63" y="34.63" width="126.75" height="70.75" rx="27.38" fill="none" stroke="url(#ff-gN)" stroke-opacity="1" stroke-width="1.25"/><g transform="translate(100 70) scale(1.1)"><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -12 -2 L -17 14 M -12 -2 L -7 14 M -15 8 H -9" stroke-width="3.5"/>
+    <path d="M 6 -14 L -3 14 M 6 -14 L 15 14 M 0.5 5 H 11.5" stroke-width="4.5"/></g></g></g></g><g data-anim="cardK" data-pivot="158,110" data-tilt="12">
+      <g transform="rotate(12 158 110)">
+      <rect x="98" y="42.5" width="120" height="67.5" rx="26" fill="#FFB900"/><rect x="98.63" y="43.13" width="118.75" height="66.25" rx="25.38" fill="none" stroke="url(#ff-gK)" stroke-opacity="1" stroke-width="1.25"/><g transform="translate(158 76.25) scale(1.11)"><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-16" y="-15" width="32" height="26" rx="9.1" stroke-width="4"/>
+    <path d="M -12 7 L -4 -2 L 2 4 L 8 -4 L 13 7" stroke-width="3.5"/>
+    <circle cx="-6" cy="-7" r="3.2" fill="#FFFFFF" stroke="none"/></g></g></g></g><g data-anim="cardA" data-pivot="127,196" data-tilt="0">
+      <g transform="rotate(0 127 196)">
+      <rect x="42" y="100.38" width="170" height="95.63" rx="32" fill="#0078D4"/><rect x="42.63" y="101" width="168.75" height="94.38" rx="31.38" fill="none" stroke="url(#ff-gA)" stroke-opacity="1" stroke-width="1.25"/><g transform="translate(127 148.19) scale(1.15)"><path d="M -8 -6 v -6 a 8 8 0 0 1 16 0 v 6" fill="none" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="-14" y="-6" width="28" height="21" rx="11.2" fill="#FFFFFF" fill-opacity="0.95"/>
+    <circle cx="0" cy="4.5" r="2.8" fill="#0078D4"/><rect x="-21" y="26.63" width="42" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/></g></g></g><g data-anim="pill" data-pivot="128,210">
+      <rect x="100" y="204" width="56" height="12" rx="6" fill="#535B69"/></g></svg></div>
+<script>
+(function(){
+  var host=document.getElementById('icon'), svg=host.querySelector('svg');
+  var DUR=720, STG=70, BASE=90;
+  var ease=function(t){return t>=1?1:1-Math.pow(2,-10*t);};
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spec={pill:{d:0,k:0.7,c:0},cardN:{d:BASE,k:1,c:1},cardK:{d:BASE+STG,k:1,c:1},cardA:{d:BASE+2*STG,k:1,c:1}};
+  var tracks=[], start=0, raf=null;
+  function resolve(){
+    tracks=[];
+    for(var key in spec){
+      var el=svg.querySelector('[data-anim="'+key+'"]');
+      if(!el) continue;
+      var p=(el.getAttribute('data-pivot')||'0,0').split(',');
+      tracks.push({el:el,px:+p[0],py:+p[1],tilt:+(el.getAttribute('data-tilt')||0),
+        delay:spec[key].d,dur:DUR*spec[key].k,card:spec[key].c});
+    }
+  }
+  function play(){
+    resolve();
+    if(reduced||!tracks.length) return;
+    start=performance.now();
+    if(raf===null) raf=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    raf=null;
+    var t=now-start, active=false, i, tr, lp, e, s, dy, ex=0, op;
+    for(i=0;i<tracks.length;i++){
+      tr=tracks[i];
+      lp=(t-tr.delay)/tr.dur; if(lp<0)lp=0; if(lp>1)lp=1;
+      if(lp<1) active=true;
+      e=ease(lp);
+      if(tr.card){ s=0.55+0.45*e; dy=26*(1-e); ex=-tr.tilt*0.85*(1-e); op=Math.min(1,lp*3.2); }
+      else { s=0.7+0.3*e; dy=10*(1-e); op=Math.min(1,lp*3); }
+      tr.el.setAttribute('transform','translate(0 '+dy.toFixed(2)+') translate('+tr.px+' '+tr.py+') rotate('+ex.toFixed(2)+') scale('+s.toFixed(4)+') translate('+(-tr.px)+' '+(-tr.py)+')');
+      tr.el.setAttribute('opacity',op.toFixed(3));
+    }
+    if(active){ raf=requestAnimationFrame(tick); }
+    else { for(i=0;i<tracks.length;i++){ tracks[i].el.removeAttribute('transform'); tracks[i].el.setAttribute('opacity','1'); } }
+  }
+  document.addEventListener('click',play);
+  host.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); play(); } });
+  play();
+})();
+</script>
+</body>
+</html>
