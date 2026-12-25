@@ -24,6 +24,8 @@
 - 支持自定义亚克力强调色、圆角、飞入距离，以及动画播放区域切割。
 - Flyout 大小改变或二次位移时，背景也有非线性动画（且区别于改变整个窗口大小的方案，本项目指示器的亚克力背景可规避渲染延时，因为变动的只有窗口内的XAML元素）。
 
+[FancyFlyout1.webm](https://github.com/user-attachments/assets/43c46aa6-f4b1-4da3-9fbe-827400967640)
+
 </details>
 
 ## 媒体指示器
