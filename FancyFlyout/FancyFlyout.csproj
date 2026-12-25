@@ -15,7 +15,7 @@
     <StartupObject>FancyFlyout.Program</StartupObject>
     <!-- Exe 图标：任务栏/开始菜单/资源管理器（以及固定快捷方式）使用此内嵌图标。 -->
     <ApplicationIcon>Assets\TrayIcon.ico</ApplicationIcon>
-    <DefaultLanguage>en-US</DefaultLanguage>
+    <DefaultLanguage>zh-CN</DefaultLanguage>
     <Nullable>Enable</Nullable>
     <!-- 处理器架构不匹配时 MSB3271 错误的变通方案 -->
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
@@ -24,7 +24,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="AppPackages - 复制\**" />
+    <EmbeddedResource Remove="AppPackages - 复制\**" />
+    <None Remove="AppPackages - 复制\**" />
     <None Remove="Views\**\*.xaml" />
+    <Page Remove="AppPackages - 复制\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -80,4 +84,7 @@
       <InformationalVersion>$(ManifestVersion)</InformationalVersion>
     </PropertyGroup>
   </Target>
+  <ItemGroup>
+    <PRIResource Remove="AppPackages - 复制\**" />
+  </ItemGroup>
 </Project>

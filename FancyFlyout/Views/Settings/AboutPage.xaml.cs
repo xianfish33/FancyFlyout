@@ -29,6 +29,12 @@ namespace FancyFlyout.Views.Settings
                 LocalizationService.T("VersionFormat"),
                 GetAppVersion());
 
+            // 许可证 / 项目页面 / 开源软件许可的本地化文案；
+            // 语言切换时重新应用（与设置页相同的订阅模式）。
+            ApplyLocalizedChrome();
+            Unloaded += AboutPage_Unloaded;
+            App.Current.SettingsContext.PropertyChanged += SettingsContext_PropertyChanged;
+
             // 图标砖块与右侧文本列同高（两行文本）并保持 1:1，圆角矩形裁剪 —
             // 布局后与文本列尺寸变化时都要重新计算（WebView2 无法用 CornerRadius
             // 造型，圆角由 UIElement.Clip 矩形几何实现）。
@@ -109,6 +115,108 @@ namespace FancyFlyout.Views.Settings
             {
                 // WebView2 运行时不可用 — 页面只保留静态信息。
             }
+        }
+
+        /// <summary>应用许可证区段的本地化文案（构造与语言切换时调用）。</summary>
+        private void ApplyLocalizedChrome()
+        {
+            // Expander 1：开源软件 — 左"许可证"（GPL-3.0，点击弹对话框）
+            // 右"项目页面"。
+            OpenSoftwareExpander.Header = LocalizationService.T("AboutOpenSourceShortHeader");
+            LicenseLabel.Text = LocalizationService.T("AboutLicenseLabel");
+            GplLinkButton.Content = "GPL-3.0";
+            ProjectLabel.Text = LocalizationService.T("AboutProjectLabel");
+            ProjectLinkButton.Content = LocalizationService.T("AboutProjectLink");
+
+            // Expander 2：开源软件许可 — 全部许可链接（CommunityToolkit 合并）。
+            OpenSourceLicensesExpander.Header = LocalizationService.T("AboutOpenSourceHeader");
+            string mit = LocalizationService.T("LicenseMitSuffix");
+            WinUIExLinkButton.Content = "WinUIEx" + mit;
+            CommunityToolkitLinkButton.Content = "CommunityToolkit" + mit;
+            WinAppSdkLinkButton.Content = "Windows App SDK" + mit;
+        }
+
+        /// <summary>
+        /// 许可证链接：打开 ContentDialog 显示内置资源中的 GPL-3.0 纯文本
+        /// 全文（等宽字体、可选中、可滚动）——离线显示，不依赖网络。
+        /// 对话框"关闭"左侧的 GPL-3.0 主按钮跳转 gnu.org 在线版本。
+        /// 对话框为代码创建（官方文档 "create in code" 模式：new + XamlRoot +
+        /// ShowAsync；事件订阅不能写在对象初始值设定项中，故以语句接线）。
+        /// </summary>
+        private async void GplLinkButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            // 同一时刻只允许一个许可证对话框：前一个尚未关闭时忽略再次点击。
+            // （ContentDialog 全线程同时只能开一个，官方文档明确会抛异常。）
+            if (_gplDialogOpen)
+            {
+                return;
+            }
+            _gplDialogOpen = true;
+
+            // 内容先就绪再 ShowAsync：在打开动画进行中改动内容会导致重新布局、
+            // 打开入场动画中断不播放。
+            var textBlock = new TextBlock
+            {
+                Text = LocalizationService.T("GplDialogLoadFailed"),
+                TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap,
+                FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas, Cascadia Mono, Courier New"),
+                IsTextSelectionEnabled = true
+            };
+            try
+            {
+                // 内置资源：随打包/部署与 about.html 同目录（Assets\About）。
+                string path = Path.Combine(AppContext.BaseDirectory, "Assets", "About", "gpl-3.0.txt");
+                textBlock.Text = await File.ReadAllTextAsync(path);
+            }
+            catch (Exception)
+            {
+                // 资源文件缺失（理论上不可能）— 保持失败提示并指引用户走在线链接。
+            }
+
+            var dialog = new ContentDialog
+            {
+                Title = LocalizationService.T("GplDialogTitle"),
+                Content = new ScrollViewer
+                {
+                    MaxHeight = 480,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    Content = textBlock
+                },
+                // 主按钮位于"关闭"左侧：跳转在线全文。
+                PrimaryButtonText = "GPL-3.0",
+                CloseButtonText = LocalizationService.T("GplDialogClose"),
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = XamlRoot
+            };
+            dialog.PrimaryButtonClick += async (_, _) =>
+                _ = Windows.System.Launcher.LaunchUriAsync(new Uri("https://www.gnu.org/licenses/gpl-3.0.txt"));
+            // WinUI 3 已知 bug（microsoft-ui-xaml #8476）：ContentDialog 隐式默认样式
+            // 不带动效模板，开/关动画不播放；必须显式赋 XamlControlsResources 中的
+            // DefaultContentDialogStyle（社区验证的权威写法：从
+            // Application.Current.Resources 显式取出再赋值）。
+            if (Microsoft.UI.Xaml.Application.Current.Resources.TryGetValue("DefaultContentDialogStyle", out var styleObj)
+                && styleObj is Microsoft.UI.Xaml.Style dialogStyle)
+            {
+                dialog.Style = dialogStyle;
+            }
+            dialog.Closed += (_, _) => _gplDialogOpen = false;
+            _ = dialog.ShowAsync();
+        }
+
+        /// <summary>同一时刻最多一个许可证对话框（防重复点击叠加）。</summary>
+        private bool _gplDialogOpen;
+
+        private void SettingsContext_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName is "AppLanguage" or "" or null)
+            {
+                DispatcherQueue?.TryEnqueue(ApplyLocalizedChrome);
+            }
+        }
+
+        private void AboutPage_Unloaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            App.Current.SettingsContext.PropertyChanged -= SettingsContext_PropertyChanged;
         }
 
         /// <summary>
